@@ -2,6 +2,12 @@
 
 Compare models and quote a render before you spend. Connect Codex, Claude Code, GitHub Copilot or Cursor to [DarkGen Studio](https://darkgen.ai) through the Model Context Protocol (MCP). DarkGen supports image generation and editing, video, music, speech and 3D assets.
 
+**Registry name** · [`io.github.agent-n41/studio-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.agent-n41%2Fstudio-mcp/versions/latest)
+
+**Hosted endpoint** · `https://api.darkgen.ai/mcp`
+
+If a client cannot find “DarkGen” by title, search for the registry name above or use the hosted endpoint with the [HTTP setup](#connect-over-streamable-http).
+
 ## First session
 
 1. Create a key with only the `read` scope in [Studio keys](https://darkgen.ai/studio/keys). Keep the raw value in the private `DARKGEN_API_KEY` environment variable on the host running your client. Leave off the `Bearer` prefix.
