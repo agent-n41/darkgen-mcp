@@ -1,0 +1,43 @@
+{
+  "name": "darkgen-mcp",
+  "version": "2.0.0",
+  "description": "Connect stdio MCP clients to DarkGen Studio for price quotes, images, video, audio and 3D generation.",
+  "license": "MIT",
+  "type": "module",
+  "author": {
+    "name": "DarkGen Labs",
+    "url": "https://darkgen.ai"
+  },
+  "homepage": "https://darkgen.ai/docs",
+  "keywords": [
+    "darkgen",
+    "model-context-protocol",
+    "mcp",
+    "mcp-client",
+    "mcp-server",
+    "image-generation",
+    "video-generation",
+    "audio-generation",
+    "3d-generation",
+    "text-to-speech",
+    "claude-code",
+    "codex",
+    "github-copilot",
+    "cursor",
+    "stdio",
+    "streamable-http"
+  ],
+  "mcpName": "io.github.agent-n41/studio-mcp",
+  "bin": {
+    "darkgen-mcp": "bin/darkgen-mcp.mjs"
+  },
+  "files": [
+    "bin/darkgen-mcp.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {}
+}

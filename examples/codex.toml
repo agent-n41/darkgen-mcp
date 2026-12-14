@@ -1,0 +1,3 @@
+[mcp_servers.darkgen]
+url = "https://api.darkgen.ai/mcp?profile=core"
+bearer_token_env_var = "DARKGEN_API_KEY"

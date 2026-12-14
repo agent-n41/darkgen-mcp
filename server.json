@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.agent-n41/studio-mcp",
+  "title": "DarkGen Studio",
+  "description": "Compare models and quote costs before generating images, video, audio and 3D assets.",
+  "version": "2.0.0",
+  "websiteUrl": "https://darkgen.ai",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.darkgen.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "description": "Enter a scoped DarkGen API key without the Bearer prefix.",
+          "variables": {
+            "api_key": {
+              "description": "Scoped DarkGen API key from https://darkgen.ai/studio/keys",
+              "isRequired": true,
+              "isSecret": true,
+              "format": "string"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

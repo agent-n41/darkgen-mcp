@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "darkgen": {
+      "type": "http",
+      "url": "https://api.darkgen.ai/mcp?profile=core",
+      "headers": {
+        "Authorization": "Bearer ${DARKGEN_API_KEY}"
+      }
+    }
+  }
+}

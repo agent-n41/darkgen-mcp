@@ -1,0 +1,8 @@
+{
+  "name": "models_list",
+  "arguments": {
+    "category": "image",
+    "sort": "cheapest",
+    "limit": 3
+  }
+}

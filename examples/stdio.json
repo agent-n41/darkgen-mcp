@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "darkgen": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/bin/darkgen-mcp.mjs",
+        "--profile",
+        "core"
+      ]
+    }
+  }
+}

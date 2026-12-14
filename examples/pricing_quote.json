@@ -1,0 +1,7 @@
+{
+  "name": "pricing_quote",
+  "arguments": {
+    "operation": "image",
+    "count": 1
+  }
+}
