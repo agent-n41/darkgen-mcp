@@ -248,6 +248,8 @@ function isIdempotentSingleMessage(msg) {
   if (method === 'tools/call') {
     const params =
       msg.params && typeof msg.params === 'object' && !Array.isArray(msg.params) ? msg.params : null;
+    // Both Studio lookups are read-only and can run without the expired session.
+    if (params?.name === 'models_list' || params?.name === 'pricing_quote') return true;
     const args =
       params && params.arguments && typeof params.arguments === 'object' && !Array.isArray(params.arguments)
         ? params.arguments

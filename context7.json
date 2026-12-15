@@ -1,0 +1,5 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "DarkGen Studio MCP",
+  "description": "DarkGen Studio MCP connects coding assistants over Streamable HTTP or a Node.js stdio bridge. The examples show how to list models and request media cost estimates before rendering."
+}

@@ -1,6 +1,6 @@
 # DarkGen Studio MCP
 
-Compare models and quote a render before you spend. Connect Codex, Claude Code, GitHub Copilot or Cursor to [DarkGen Studio](https://darkgen.ai) through the Model Context Protocol (MCP). DarkGen supports image generation and editing, video, music, speech and 3D assets.
+Compare models and quote a render before you spend. Connect Codex, Claude Code, GitHub Copilot or Cursor to [DarkGen Studio](https://darkgen.ai/?utm_source=github&utm_medium=mcp&utm_campaign=studio_mcp&utm_content=client_intro) through the Model Context Protocol (MCP). DarkGen supports image generation and editing, video, music, speech and 3D assets.
 
 **Registry name** · [`io.github.agent-n41/studio-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.agent-n41%2Fstudio-mcp/versions/latest)
 
@@ -9,6 +9,8 @@ Compare models and quote a render before you spend. Connect Codex, Claude Code, 
 If a client cannot find “DarkGen” by title, search for the registry name above or use the hosted endpoint with the [HTTP setup](#connect-over-streamable-http).
 
 ## First session
+
+**Explore without a key.** [Browse image models](https://darkgen.ai/models?utm_source=github&utm_medium=mcp&utm_campaign=studio_mcp&utm_content=client_models) or [filter the public catalog in Python](https://github.com/agent-n41/dark-ai-examples/blob/main/find-models.ipynb). To request a quote from Studio, follow the steps below.
 
 1. Create a key with only the `read` scope in [Studio keys](https://darkgen.ai/studio/keys). Keep the raw value in the private `DARKGEN_API_KEY` environment variable on the host running your client. Leave off the `Bearer` prefix.
 2. Choose **one** connection below. Merge the entry into your existing settings and reload the client.
@@ -143,15 +145,20 @@ Quote a single image with the default model. To quote a specific model, add the 
 - Authorize spending explicitly. Use a separate key with the minimum required scopes and a spending limit. Refresh the quote after changes.
 - If a paid request times out, check the job and balance before retrying. Where supported, reuse the same `action_id` and unchanged payload for that retry. Use a fresh ID for a new job.
 
+## Check a session locally
+
+Run `node tests/session-expiry.mjs` from a checkout of this repository. It starts a temporary server on your computer and uses synthetic data. No DarkGen key is needed. After an expired session, the current bridge retries `models_list` and `pricing_quote` once. The test also checks that a plain render request is never replayed on expiry.
+
 ## Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
 | Missing key or HTTP 401 | Confirm the client process sees the variable. Use the raw key. Restart after changing its environment. |
+| Session expired | Reconnect your client. If a render was interrupted, check its job status before starting another. |
 | Missing tool | Check the key's scopes and the selected profile, then reload the tools. |
 | Duplicate tools | Keep a single connection for DarkGen in each client. |
 | Local command fails | Verify Node.js is available to the client and the script path is absolute. Run `node bin/darkgen-mcp.mjs --help` in the extracted directory. |
 
 Never paste a key into chat, a URL, a command line or a committed file. The bridge sends the key to its configured endpoint. Review any `DARKGEN_MCP_URL` override before starting it.
 
-[Studio documentation](https://darkgen.ai/docs) · [Manage keys](https://darkgen.ai/studio/keys)
+[Studio documentation](https://darkgen.ai/docs?utm_source=github&utm_medium=mcp&utm_campaign=studio_mcp&utm_content=client_docs) · [Manage keys](https://darkgen.ai/studio/keys)
